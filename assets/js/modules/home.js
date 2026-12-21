@@ -29,8 +29,10 @@
     document.querySelectorAll(".founder-only").forEach((link) => { link.hidden = !(signedIn && role === "founder"); });
     const login = document.getElementById("login-link");
     const account = document.getElementById("account-button");
+    const logout = document.getElementById("logout-button");
     if (login) login.hidden = signedIn;
     if (account) account.hidden = !signedIn;
+    if (logout) logout.hidden = !signedIn;
     const name = user.full_name || user.fullName || user.name;
     if (name) {
       ["header-user-name", "member-card-name", "profile-full-name", "profile-name-value"].forEach((id) => {
