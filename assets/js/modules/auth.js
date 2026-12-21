@@ -33,21 +33,26 @@ export async function signInWithIdentifier(identifier, password) {
   }
 
   const value = String(identifier || "").trim();
-  const email = value.includes("@")
-    ? value
-    : (FOUNDER_LOGIN[value.toLowerCase()] || ( /^[a-z0-9]+$/.test(value.toLowerCase())
-        ? value.toLowerCase() + "@accounts.genzeducation.com"
-        : null));
-
-  if (!email) {
-    throw new Error("Tên đăng nhập chưa được hỗ trợ. Bạn hãy dùng email đã đăng ký.");
+  let data;
+  if (value.includes("@")) {
+    const result = await supabase.auth.signInWithPassword({ email: value, password });
+    if (result.error) throw result.error;
+    data = result.data;
+  } else {
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ identifier: value, password })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Tên đăng nhập hoặc mật khẩu không chính xác.");
+    const sessionResult = await supabase.auth.setSession({
+      access_token: result.access_token,
+      refresh_token: result.refresh_token
+    });
+    if (sessionResult.error) throw sessionResult.error;
+    data = sessionResult.data;
   }
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
-  if (error) throw error;
 
   const profile = await loadProfile(data.user.id);
   return { user: data.user, profile };
