@@ -7,7 +7,7 @@
  * các thành phần có thể tái sử dụng ở cấp toàn hệ thống tại đây.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+/* Dùng font hệ thống để tránh chặn lần hiển thị đầu bởi Google Fonts. */
 
 :root {
   color-scheme: light;
@@ -62,6 +62,16 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 ::selection { color: #fff; background: var(--brand); }
+
+/* Chuyển trang liên tài liệu mượt hơn trên trình duyệt hỗ trợ View Transitions. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+  animation-timing-function: ease-out;
+}
 
 :focus-visible {
   outline: 3px solid rgba(102, 89, 223, .42);
