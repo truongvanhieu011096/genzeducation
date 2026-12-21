@@ -127,21 +127,41 @@
       setProfileSignedOut();
       return;
     }
+    // Hiển thị ngay dữ liệu đã được lõi xác thực xác minh, không chờ API hồ sơ.
+    // Nhờ vậy tên và chức vụ vẫn xuất hiện kể cả khi API bổ sung ngày sinh/điện thoại gặp lỗi.
+    setProfileSignedInPreview(user);
     if (profileStatus) profileStatus.textContent = "ĐANG TẢI…";
     try {
-      const { data } = await window.genzSupabase.auth.getSession();
+      if (!window.genzSupabase?.auth) throw new Error("Chưa khởi tạo kết nối Supabase trên trang.");
+      const { data, error: sessionError } = await window.genzSupabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      const accessToken = data.session?.access_token;
+      if (!accessToken) throw new Error("Không tìm thấy phiên truy cập hợp lệ. Thầy hãy đăng xuất rồi đăng nhập lại.");
       const response = await fetch("/api/member-profile", {
-        headers: { authorization: "Bearer " + data.session?.access_token },
+        headers: { authorization: "Bearer " + accessToken },
         cache: "no-store"
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Không tải được hồ sơ.");
       renderProfile(result.profile, user);
     } catch (error) {
-      if (profileStatus) profileStatus.textContent = "CHƯA TẢI ĐƯỢC";
+      console.error("Không tải được hồ sơ thành viên:", error);
+      if (profileStatus) profileStatus.textContent = "ĐÃ ĐĂNG NHẬP";
       const hint = document.getElementById("member-profile-hint");
-      if (hint) { hint.hidden = false; hint.textContent = error.message; }
+      if (hint) { hint.hidden = false; hint.textContent = "Tên và chức vụ đã được xác minh. Chưa đồng bộ được ngày sinh/số điện thoại: " + (error.message || "Lỗi kết nối API."); }
     }
+  }
+  function setProfileSignedInPreview(user = {}) {
+    const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value || "Chưa cập nhật"; };
+    set("member-profile-name", user.full_name || user.fullName || user.genz_id || "Thành viên GenZ");
+    set("member-profile-role", roleLabels[normalizeRole(user.role)] || "Thành viên");
+    set("member-profile-birthday", "Chưa cập nhật");
+    set("member-profile-phone", "Chưa cập nhật");
+    if (profileStatus) profileStatus.textContent = "ĐÃ ĐĂNG NHẬP";
+    if (profileEdit) profileEdit.hidden = true;
+    if (profileView) profileView.hidden = false;
+    const hint = document.getElementById("member-profile-hint");
+    if (hint) { hint.hidden = false; hint.textContent = "Đang đồng bộ ngày sinh và số điện thoại…"; }
   }
   function setProfileSignedOut() {
     if (profileStatus) profileStatus.textContent = "CHƯA ĐĂNG NHẬP";
