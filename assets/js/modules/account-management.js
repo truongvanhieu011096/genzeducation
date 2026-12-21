@@ -97,4 +97,9 @@ form.addEventListener("submit", async event => {
 
 roleFilter.addEventListener("change", render);
 classFilter.addEventListener("change", render);
+const currentRole = String(window.GENZ_AUTH_STATE?.user?.role || "").toLowerCase();
+if (currentRole === "moderator") {
+  form.hidden = true;
+  status.textContent = "Chế độ Kiểm duyệt viên: chỉ xem danh sách tài khoản.";
+}
 loadAccounts().catch(error => { status.textContent = error.message; });
