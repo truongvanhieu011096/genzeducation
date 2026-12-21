@@ -120,16 +120,38 @@
         <span class="management-card-badge" id="management-access-role">ADMIN / FOUNDER</span>
       </a>
     </section>
-  <section class="member-card-section" aria-labelledby="member-card-heading">
-    <div class="member-card-heading"><div><p class="section-kicker">DẤU ẤN CỘNG ĐỒNG</p><h2 id="member-card-heading">Thẻ thành viên GenZ</h2><p class="section-description">Thẻ định danh thành viên trong hệ sinh thái GenZ Education.</p></div><span class="member-card-level" id="member-card-level">GUEST</span></div>
-    <article class="member-bank-card tier-guest" id="member-bank-card" aria-label="Thẻ thành viên GenZ Education">
-      <div class="bank-card-top"><span class="bank-card-brand">GenZ <strong>Education</strong></span><span class="bank-card-kind">MEMBERSHIP</span></div>
-      <div class="bank-card-chip" aria-hidden="true"><span></span></div>
-      <div class="bank-card-member"><span class="bank-card-caption">CARDHOLDER</span><strong id="member-card-name">Khách truy cập</strong></div>
-      <div class="bank-card-bottom"><div><span class="bank-card-caption">GENZ MEMBER ID</span><strong id="member-card-id">GUEST</strong></div><div class="bank-card-tier"><span class="bank-card-caption">MEMBERSHIP TIER</span><strong id="member-card-role">GUEST</strong></div><span class="bank-card-contactless" aria-hidden="true">)))</span></div>
-      <span class="bank-card-watermark" aria-hidden="true">GZ</span>
-    </article>
-    <p class="member-card-footnote" id="member-card-note">Đăng nhập để kích hoạt thẻ thành viên và hiển thị cấp bậc tài khoản.</p>
+  <section class="member-profile-layout" aria-label="Thẻ và hồ sơ thành viên">
+    <div class="member-card-section">
+      <div class="member-card-heading"><div><p class="section-kicker">DẤU ẤN CỘNG ĐỒNG</p><h2 id="member-card-heading">Thẻ thành viên GenZ</h2><p class="section-description">Thẻ định danh thành viên trong hệ sinh thái GenZ Education.</p></div><span class="member-card-level" id="member-card-level">GUEST</span></div>
+      <article class="member-bank-card tier-guest" id="member-bank-card" aria-label="Thẻ thành viên GenZ Education">
+        <div class="bank-card-top"><span class="bank-card-brand">GenZ <strong>Education</strong></span><span class="bank-card-kind">MEMBERSHIP</span></div>
+        <div class="bank-card-chip" aria-hidden="true"><span></span></div>
+        <div class="bank-card-member"><span class="bank-card-caption">CARDHOLDER</span><strong id="member-card-name">Khách truy cập</strong></div>
+        <div class="bank-card-bottom"><div><span class="bank-card-caption">GENZ MEMBER ID</span><strong id="member-card-id">GUEST</strong></div><div class="bank-card-tier"><span class="bank-card-caption">MEMBERSHIP TIER</span><strong id="member-card-role">GUEST</strong></div><span class="bank-card-contactless" aria-hidden="true">)))</span></div>
+        <span class="bank-card-watermark" aria-hidden="true">GZ</span>
+      </article>
+      <p class="member-card-footnote" id="member-card-note">Đăng nhập để kích hoạt thẻ thành viên và hiển thị cấp bậc tài khoản.</p>
+    </div>
+    <section class="member-profile-panel" id="member-profile-panel" aria-labelledby="member-profile-title">
+      <div class="member-profile-heading"><div><p class="section-kicker">THÔNG TIN TÀI KHOẢN</p><h2 id="member-profile-title">Hồ sơ cá nhân</h2></div><span class="profile-status-pill" id="member-profile-status">CHƯA ĐĂNG NHẬP</span></div>
+      <div class="member-profile-view" id="member-profile-view">
+        <div class="member-profile-row"><span>Họ và tên</span><strong id="member-profile-name">—</strong></div>
+        <div class="member-profile-row"><span>Ngày sinh</span><strong id="member-profile-birthday">Chưa cập nhật</strong></div>
+        <div class="member-profile-row"><span>Số điện thoại</span><strong id="member-profile-phone">Chưa cập nhật</strong></div>
+        <div class="member-profile-row"><span>Chức vụ</span><strong id="member-profile-role">—</strong></div>
+        <p class="birthday-greeting" id="birthday-greeting" hidden></p>
+        <button class="secondary-action member-profile-edit" id="member-profile-edit" type="button" hidden>✎ Chỉnh sửa thông tin</button>
+        <p class="member-profile-hint" id="member-profile-hint">Đăng nhập để xem và cập nhật hồ sơ cá nhân.</p>
+      </div>
+      <form class="member-profile-form" id="member-profile-form" hidden>
+        <label for="member-edit-name">Họ và tên</label><input class="form-control" id="member-edit-name" name="full_name" maxlength="120" required>
+        <label for="member-edit-birthday">Ngày sinh</label><input class="form-control" id="member-edit-birthday" name="birth_date" type="date">
+        <label for="member-edit-phone">Số điện thoại</label><input class="form-control" id="member-edit-phone" name="phone_number" type="tel" maxlength="20" placeholder="Nhập số điện thoại">
+        <p class="member-profile-form-note">Chức vụ được hệ thống xác định theo quyền tài khoản và không thể tự thay đổi.</p>
+        <div class="member-profile-form-actions"><button class="primary-action" id="member-profile-save" type="submit">Lưu thay đổi</button><button class="secondary-action" id="member-profile-cancel" type="button">Hủy</button></div>
+        <p class="member-profile-message" id="member-profile-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
   </section>
   <dialog class="welcome-popup" id="welcome-popup" aria-labelledby="welcome-popup-title">
     <button class="welcome-popup-close" id="welcome-popup-close" type="button" aria-label="Đóng thông báo">×</button>
