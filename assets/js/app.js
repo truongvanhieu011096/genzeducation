@@ -52,6 +52,10 @@ import { initializeAuth, signOut } from "./modules/auth.js";
       document.querySelectorAll("[data-admin-only]").forEach((el) => {
         el.hidden = !["admin", "founder"].includes(role);
       });
+      // Founder workspace is a private tool: show its navigation item only to the Founder.
+      document.querySelectorAll(".founder-only").forEach((el) => {
+        el.hidden = !(loggedIn && role === "founder");
+      });
     };
     updateRoleLinks(state);
     window.addEventListener("genz:auth-state", (event) => updateRoleLinks(event.detail || {}));
