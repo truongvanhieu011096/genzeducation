@@ -61,11 +61,11 @@ form.addEventListener("submit", async event => {
   const lines = document.getElementById("student-lines").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   const entries = lines.map(line => {
     const parts = line.split("|").map(s => s.trim());
-    return { fullName: parts[0], className: parts[1] || document.getElementById("bulk-class").value, role: "student" };
+    return { fullName: parts[0], className: parts[1] || document.getElementById("bulk-class").value, role: document.getElementById("account-role").value };
   });
   if (!entries.length) { status.textContent = "Hãy nhập danh sách học sinh."; return; }
-  if (entries.some(e => !e.fullName || !e.className)) {
-    status.textContent = "Mỗi dòng cần có Họ tên | Lớp, hoặc chọn lớp chung."; return;
+  if (entries.some(e => !e.fullName || (e.role === "student" && !e.className))) {
+    status.textContent = "Học sinh cần có Họ tên và Lớp; tài khoản Quản lý chỉ cần Họ tên."; return;
   }
   const button = form.querySelector("button[type=submit]");
   button.disabled = true;
@@ -97,9 +97,13 @@ form.addEventListener("submit", async event => {
 
 roleFilter.addEventListener("change", render);
 classFilter.addEventListener("change", render);
-const currentRole = String(window.GENZ_AUTH_STATE?.user?.role || "").toLowerCase();
-if (currentRole === "moderator") {
-  form.hidden = true;
-  status.textContent = "Chế độ Kiểm duyệt viên: chỉ xem danh sách tài khoản.";
+function applyAccountPermissions(state = {}) {
+  const role = String(state.user?.role || "").toLowerCase();
+  const moderator = role === "moderator";
+  form.hidden = moderator;
+  document.getElementById("account-role-wrap").hidden = role !== "founder";
+  if (moderator) status.textContent = "Chế độ Kiểm duyệt viên: chỉ xem danh sách tài khoản.";
 }
+window.addEventListener("genz:auth-state", event => applyAccountPermissions(event.detail || {}));
+applyAccountPermissions(window.GENZ_AUTH_STATE || {});
 loadAccounts().catch(error => { status.textContent = error.message; });
