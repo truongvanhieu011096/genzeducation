@@ -329,3 +329,28 @@
 .management-card-action { display:inline-flex; align-items:center; gap:10px; margin-top:9px; padding:10px 17px; border:1px solid rgba(255,255,255,.38); border-radius:999px; background:rgba(255,255,255,.16); color:#fff; font-size:.9rem; font-weight:900; transition:background var(--transition),gap var(--transition); } .management-card:hover .management-card-action { gap:16px; background:rgba(255,255,255,.25); }
 .management-card-badge { position:absolute; z-index:1; top:22px; right:25px; padding:7px 12px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(255,255,255,.14); color:#fff; font-size:.68rem; font-weight:900; letter-spacing:.8px; }
 @media(max-width:640px) { .management-card { min-height:0; flex-direction:column; align-items:flex-start; gap:20px; padding:26px 22px; } .management-card-art { width:104px; flex-basis:104px; } .management-card-badge { top:18px; right:18px; font-size:.6rem; } .management-card-copy>strong { font-size:1.8rem; } }
+
+/* Side-by-side member card and personal profile. */
+.member-profile-layout{display:grid;grid-template-columns:minmax(320px,1fr) minmax(320px,1fr);align-items:stretch;gap:clamp(18px,2.2vw,30px);margin:clamp(34px,4vw,58px) 0 0}
+.member-profile-layout>.member-card-section,.member-profile-panel{min-width:0;margin:0;padding:clamp(20px,2.4vw,32px);border:1px solid rgba(255,255,255,.92);border-radius:clamp(22px,2.5vw,34px);background:linear-gradient(125deg,rgba(255,255,255,.95),rgba(243,242,255,.9) 55%,rgba(233,249,255,.9));box-shadow:0 14px 42px rgba(69,68,143,.075)}
+.member-profile-layout .member-card-heading{align-items:flex-start;min-height:82px}
+.member-profile-layout .member-bank-card{width:100%;min-height:clamp(220px,22vw,285px)}
+.member-profile-panel{display:flex;flex-direction:column}
+.member-profile-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+.member-profile-heading h2{margin:0;color:var(--ink-950);font-size:clamp(1.4rem,2.5vw,2rem);font-weight:900}
+.profile-status-pill{flex:0 0 auto;padding:6px 10px;border:1px solid #ddd9f7;border-radius:999px;background:#f2f0ff;color:#6659c8;font-size:.63rem;font-weight:900;letter-spacing:.8px}
+.member-profile-view{display:flex;flex:1;flex-direction:column}
+.member-profile-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(112,106,172,.13)}
+.member-profile-row span{color:var(--ink-500);font-size:.87rem}
+.member-profile-row strong{max-width:62%;color:var(--ink-850,var(--ink-800));font-size:.92rem;font-weight:900;text-align:right;overflow-wrap:anywhere}
+.member-profile-edit{align-self:flex-start;margin-top:20px}
+.member-profile-hint,.member-profile-form-note{margin:14px 0 0;color:var(--ink-500);font-size:.8rem}
+.birthday-greeting{margin:16px 0 0;padding:12px 14px;border:1px solid #f3d88c;border-radius:14px;background:linear-gradient(110deg,#fff7db,#fff0f3);color:#86591b;font-size:.9rem;font-weight:900}
+.member-profile-form{display:grid;gap:9px}
+.member-profile-form label{margin-top:5px;color:var(--ink-700);font-size:.84rem;font-weight:900}
+.member-profile-form .form-control{min-height:43px}
+.member-profile-form-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.member-profile-form-actions button{min-height:42px}
+.member-profile-message{min-height:1.3em;margin:2px 0 0;color:var(--ink-600);font-size:.83rem}
+@media(max-width:850px){.member-profile-layout{grid-template-columns:minmax(0,1fr)}.member-profile-layout>.member-card-section,.member-profile-panel{padding:clamp(20px,4vw,30px)}.member-profile-layout .member-bank-card{width:min(100%,680px);min-height:245px}}
+@media(max-width:480px){.member-profile-row{align-items:flex-start;flex-direction:column;gap:3px}.member-profile-row strong{max-width:100%;text-align:left}.member-profile-heading{flex-direction:column}}
