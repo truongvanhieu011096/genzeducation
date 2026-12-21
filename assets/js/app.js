@@ -11,6 +11,30 @@ import { initializeAuth, signOut } from "./modules/auth.js";
     el.textContent = String(new Date().getFullYear());
   });
 
+  // Prefetch internal tool pages when a visitor points to or focuses a navigation link.
+  // This keeps normal document navigation and authentication intact while warming the cache.
+  const prefetchedPages = new Set();
+  const prefetchPage = (link) => {
+    if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href, window.location.href); } catch { return; }
+    if (url.origin !== window.location.origin || !/\\.html?$/i.test(url.pathname)) return;
+    if (url.pathname === window.location.pathname || prefetchedPages.has(url.href)) return;
+    prefetchedPages.add(url.href);
+    const hint = document.createElement("link");
+    hint.rel = "prefetch";
+    hint.href = url.href;
+    document.head.appendChild(hint);
+  };
+  document.addEventListener("pointerover", (event) => {
+    const link = event.target.closest?.(".primary-navigation a[href]");
+    if (link) prefetchPage(link);
+  }, { passive: true });
+  document.addEventListener("focusin", (event) => {
+    const link = event.target.closest?.(".primary-navigation a[href]");
+    if (link) prefetchPage(link);
+  });
+
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector("#primary-navigation");
   if (toggle && nav) {
