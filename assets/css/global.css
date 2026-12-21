@@ -1,0 +1,183 @@
+/*
+ * GenZ Education — Global Design System
+ * ------------------------------------------------------------
+ * Đây là lớp giao diện nền tảng dùng chung cho tất cả phân hệ.
+ * Các trang HTML nên nạp tệp này trước CSS riêng của từng trang.
+ * Chỉ đặt token, reset, typography, nút, trạng thái focus và
+ * các thành phần có thể tái sử dụng ở cấp toàn hệ thống tại đây.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  color-scheme: light;
+  --font-sans: 'Nunito', 'Segoe UI', Arial, sans-serif;
+  --ink-950: #202044;
+  --ink-800: #34345c;
+  --ink-700: #4d4d70;
+  --ink-600: #686887;
+  --ink-500: #8585a0;
+  --ink-400: #a5a5b9;
+  --line: #e9e9f4;
+  --line-strong: #dcdced;
+  --surface: #ffffff;
+  --surface-soft: #f8f8ff;
+  --surface-tint: #f2f1ff;
+  --brand: #6659df;
+  --brand-dark: #5145c4;
+  --brand-light: #ebe9ff;
+  --cyan: #39b8d5;
+  --mint: #35b99a;
+  --coral: #ff8b78;
+  --amber: #f4b84d;
+  --shadow-sm: 0 5px 18px rgba(48, 45, 105, .06);
+  --shadow-md: 0 14px 38px rgba(48, 45, 105, .10);
+  --shadow-lg: 0 24px 70px rgba(48, 45, 105, .16);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --container: 1180px;
+  --header-height: 78px;
+  --transition: 180ms ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #fafaff;
+  color: var(--ink-800);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+::selection { color: #fff; background: var(--brand); }
+
+:focus-visible {
+  outline: 3px solid rgba(102, 89, 223, .42);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2000;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  transform: translateY(-160%);
+  border-radius: 12px;
+  background: var(--ink-950);
+  color: #fff;
+  font-weight: 800;
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Chuẩn nút dùng lại ở mọi phân hệ. */
+.primary-action, .secondary-action, .button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 19px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 800;
+  line-height: 1.2;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+}
+.primary-action, .button-primary {
+  background: linear-gradient(135deg, #7669eb, #5c50d2);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(102, 89, 223, .22);
+}
+.primary-action:hover, .button-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #685bdd, #5145c4);
+  box-shadow: 0 12px 24px rgba(102, 89, 223, .28);
+}
+.secondary-action, .button-secondary {
+  border-color: var(--line-strong);
+  background: #fff;
+  color: var(--ink-700);
+}
+.secondary-action:hover, .button-secondary:hover { border-color: #c8c3ff; background: var(--surface-tint); }
+
+/* Chuẩn ô nhập liệu để các trang có cùng cảm giác sử dụng. */
+.form-control {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 13px;
+  outline: none;
+  background: #fff;
+  color: var(--ink-800);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-control::placeholder { color: var(--ink-400); }
+.form-control:focus { border-color: #9b93f1; box-shadow: 0 0 0 4px rgba(102, 89, 223, .10); }
+
+/* Tiện ích trình bày dùng chung. */
+.text-muted { color: var(--ink-500); }
+.surface-card {
+  border: 1px solid rgba(226, 226, 243, .9);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  font-size: .78rem;
+  font-weight: 900;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ------------------------------------------------------------
+   GENZ COLOR BOOST + FULL-VIEWPORT FOUNDATION
+   Lớp tinh chỉnh chung: tăng độ rực rỡ nhưng vẫn giữ độ tương phản
+   và khả năng đọc; mọi phân hệ đều thừa hưởng các quy tắc này.
+   ------------------------------------------------------------ */
+:root {
+  --brand: #6848e8;
+  --brand-dark: #4c2fc4;
+  --brand-light: #eee9ff;
+  --cyan: #20b8df;
+  --mint: #20c6a0;
+  --coral: #ff718f;
+  --amber: #ffbd45;
+  --pink: #f16bb5;
+  --blue: #4d91f7;
+  --lime: #a5d94e;
+  --container: 100%;
+}
+html, body { width: 100%; min-height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 4% 8%, rgba(255, 190, 75, .16), transparent 28%),
+    radial-gradient(ellipse at 94% 15%, rgba(37, 190, 224, .15), transparent 30%),
+    radial-gradient(ellipse at 80% 92%, rgba(242, 107, 181, .12), transparent 28%),
+    linear-gradient(135deg, #fbfaff 0%, #f5f8ff 48%, #fff7fb 100%);
+}

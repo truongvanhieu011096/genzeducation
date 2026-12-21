@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6257d9">
+  <meta name="description" content="GenZ Education – Hệ sinh thái giáo dục số.">
+  <title>GenZ Education</title>
+
+  <!-- CSS nền tảng: màu sắc, kiểu chữ và các thành phần dùng chung toàn hệ thống. -->
+  <link rel="stylesheet" href="assets/css/global.css">
+  <!-- CSS riêng của trang chủ: bố cục lời chào, bảng tin và bài viết nổi bật. -->
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="icon" type="image/png" href="./logo.png">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <!-- Thanh điều hướng dùng chung; các trang phân hệ sẽ dùng cùng cấu trúc này. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="GenZ Education – Trang chủ">
+        <img class="brand-logo" src="./logo.png" alt="Logo GenZ Education">
+        <span class="brand-name">GenZ <strong>Education</strong></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false"
+              aria-controls="primary-navigation" aria-label="Mở menu điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Điều hướng chính">
+        <a class="nav-link active" href="index.html" aria-current="page">Trang chủ</a>
+        <a class="nav-link" href="hoc-vien.html">Học viện GenZ</a>
+        <a class="nav-link" href="dau-truong.html">Đấu trường GenZ</a>
+        <a class="nav-link" href="blog.html">Blog GenZ</a>
+        <a class="nav-link" href="thu-phong.html">Thư phòng GenZ</a>
+        <!-- Chỉ JavaScript hiển thị liên kết này khi phiên đăng nhập là Founder. -->
+        <a class="nav-link" href="cai-dat.html">Cài đặt</a><a class="nav-link founder-only" href="thay-hieu-genz.html" hidden>Thầy Hiếu GenZ</a>
+      </nav>
+
+      <div class="header-account" id="header-account">
+        <a class="login-link" id="login-link" href="dang-nhap.html">Đăng nhập</a>
+        <button class="account-button" id="account-button" type="button" hidden>
+          <span class="account-avatar" aria-hidden="true">G</span>
+          <span id="header-user-name">Tài khoản</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="home-main">
+    <!-- Lời chào được cập nhật theo hồ sơ người dùng sau khi đăng nhập. -->
+    <section class="welcome-section" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow">WELCOME TO GENZ EDUCATION</p>
+        <h1 id="welcome-title">Chào mừng bạn đến với GenZ Education!</h1>
+        <p id="welcome-message">Một không gian học tập, sáng tạo và kết nối dành cho cộng đồng GenZ.</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <span class="art-orbit orbit-one"></span>
+        <span class="art-orbit orbit-two"></span>
+        <span class="art-star star-one">✦</span>
+        <span class="art-star star-two">✧</span>
+        <span class="art-book">✎</span>
+      </div>
+    </section>
+
+    <!-- Bảng tin chính thức: nội dung sẽ được tải từ dữ liệu do Admin quản lý. -->
+    <section class="content-section news-section" aria-labelledby="news-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">CẬP NHẬT MỚI NHẤT</p>
+          <h2 id="news-title">Bảng tin GenZ</h2>
+          <p class="section-description">Những thông báo và thông tin quan trọng từ GenZ Education.</p>
+        </div>
+        <span class="section-symbol news-symbol" aria-hidden="true">✦</span>
+      </div>
+
+      <div class="news-list" id="news-list" aria-live="polite">
+        <div class="empty-state" id="news-empty-state">
+          <span class="empty-icon" aria-hidden="true">▤</span>
+          <h3>Chưa có thông báo mới</h3>
+          <p>Các thông báo chính thức sẽ được hiển thị tại đây.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bài viết nổi bật: chỉ hiển thị nội dung đã được biên tập/đánh dấu nổi bật. -->
+    <section class="content-section featured-section" aria-labelledby="featured-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">KHÁM PHÁ VÀ TRUYỀN CẢM HỨNG</p>
+          <h2 id="featured-title">Bài viết nổi bật</h2>
+          <p class="section-description">Những nội dung tiêu biểu được tuyển chọn từ cộng đồng GenZ.</p>
+        </div>
+        <a class="text-link" href="blog.html">Khám phá Blog <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="featured-grid" id="featured-grid" aria-live="polite">
+        <div class="empty-state featured-empty" id="featured-empty-state">
+          <span class="empty-icon" aria-hidden="true">▧</span>
+          <h3>Nội dung nổi bật đang được cập nhật</h3>
+          <p>Các bài viết và tài nguyên tiêu biểu sẽ xuất hiện tại khu vực này.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thẻ truy cập dành cho Admin/Founder; chỉ hiện khi lõi xác thực xác nhận quyền. -->
+    <section class="management-access" id="management-access" aria-labelledby="management-access-title" hidden>
+      <a class="management-card" id="management-access-link" href="thay-hieu-genz.html">
+        <span class="management-card-art" aria-hidden="true"><span class="management-orbit orbit-a"></span><span class="management-orbit orbit-b"></span><span class="management-emblem">✦</span></span>
+        <span class="management-card-copy">
+          <span class="management-card-kicker">KHÔNG GIAN ĐẶC BIỆT</span>
+          <strong id="management-access-title">Thầy Hiếu GenZ</strong>
+          <span class="management-card-description">Không gian làm việc và nội dung đặc biệt dành cho đội ngũ quản trị GenZ Education.</span>
+          <span class="management-card-action">Truy cập không gian <span aria-hidden="true">→</span></span>
+        </span>
+        <span class="management-card-badge" id="management-access-role">ADMIN / FOUNDER</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Thẻ thành viên cố định ở góc dưới; nhấn để mở hồ sơ cá nhân. -->
+  <button class="member-card" id="member-card" type="button" aria-haspopup="dialog"
+          aria-controls="member-profile-dialog">
+    <span class="member-avatar" id="member-avatar" aria-hidden="true">G</span>
+    <span class="member-card-copy">
+      <span class="member-card-label">THẺ THÀNH VIÊN</span>
+      <strong id="member-card-name">Khách truy cập</strong>
+      <span id="member-card-role">GenZ Education</span>
+    </span>
+    <span class="member-card-arrow" aria-hidden="true">↗</span>
+  </button>
+
+  <!-- Hộp thoại hồ sơ; dữ liệu cá nhân được nạp từ tài khoản hiện hành. -->
+  <dialog class="profile-dialog" id="member-profile-dialog" aria-labelledby="profile-title">
+    <div class="dialog-header">
+      <div>
+        <p class="section-kicker">THÔNG TIN TÀI KHOẢN</p>
+        <h2 id="profile-title">Hồ sơ thành viên</h2>
+      </div>
+      <button class="dialog-close" id="profile-close" type="button" aria-label="Đóng hồ sơ">×</button>
+    </div>
+    <div class="profile-summary">
+      <span class="profile-avatar" id="profile-avatar" aria-hidden="true">G</span>
+      <div>
+        <strong id="profile-full-name">Khách truy cập</strong>
+        <p id="profile-role">Chưa đăng nhập</p>
+      </div>
+    </div>
+    <dl class="profile-details">
+      <div><dt>GenZ ID</dt><dd id="profile-genz-id">—</dd></div>
+      <div><dt>Họ và tên</dt><dd id="profile-name-value">—</dd></div>
+      <div><dt>Chức vụ</dt><dd id="profile-position">—</dd></div>
+      <div><dt>Trạng thái hồ sơ</dt><dd id="profile-status">Khách</dd></div>
+    </dl>
+    <p class="profile-note" id="profile-note">Đăng nhập để xem đầy đủ thông tin thành viên.</p>
+    <div class="profile-actions">
+      <a class="primary-action" id="profile-login-link" href="dang-nhap.html">Đăng nhập</a>
+      <a class="secondary-action" id="profile-edit-link" href="ho-so.html" hidden>Chỉnh sửa hồ sơ</a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>© <span id="current-year">2026</span> GenZ Education. Cùng học tập, sáng tạo và phát triển.</p>
+  </footer>
+
+  <!-- Các trang dùng chung lõi kết nối Supabase và xác thực; không tạo client riêng tại từng trang. -->
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/modules/home.js"></script>
+</body>
+</html>

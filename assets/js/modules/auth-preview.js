@@ -1,0 +1,1 @@
+document.getElementById("preview-login")?.addEventListener("submit", event => {event.preventDefault();const message=document.getElementById("form-message");if(message)message.textContent="Chức năng này chưa được kích hoạt. Cần cấu hình Supabase Auth trước khi đăng nhập thật.";});
