@@ -5,6 +5,7 @@ const idWrap = document.getElementById("founder-id-wrap");
 const idInput = document.getElementById("new-genz-id");
 const message = document.getElementById("security-message");
 const submit = document.getElementById("security-submit");
+const loginHint = document.getElementById("security-login-hint");
 
 function showMessage(text, error = false) {
   message.textContent = text;
@@ -13,6 +14,7 @@ function showMessage(text, error = false) {
 function applyState(state = {}) {
   const loggedIn = Boolean(state.authenticated && state.user);
   form.hidden = !loggedIn;
+  loginHint.hidden = loggedIn;
   idWrap.hidden = !loggedIn || state.user?.role !== "founder";
   if (state.user?.role === "founder") idInput.value = state.user.genz_id || "";
 }
