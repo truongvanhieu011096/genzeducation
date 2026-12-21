@@ -35,7 +35,7 @@ async function authorize(request, env) {
   if (!profileResponse.ok) return { error: "Không xác minh được quyền tài khoản." };
   const rows = await profileResponse.json();
   const role = rows[0]?.role;
-  if (!["founder", "admin"].includes(role)) return { error: "Bạn không có quyền quản lý tài khoản." };
+  if (!["founder", "admin", "moderator"].includes(role)) return { error: "Bạn không có quyền quản lý tài khoản." };
   return { user: authUser, role };
 }
 
@@ -72,6 +72,8 @@ export async function onRequest({ request, env }) {
     const body = await response.json();
     return response.ok ? json({ accounts: body }) : json({ error: "Không tải được danh sách tài khoản." }, 502);
   }
+
+  if (access.role === "moderator") return json({ error: "Kiểm duyệt viên chỉ được xem danh sách tài khoản." }, 403);
 
   let payload;
   try { payload = await request.json(); } catch { return json({ error: "Dữ liệu gửi lên không hợp lệ." }, 400); }
