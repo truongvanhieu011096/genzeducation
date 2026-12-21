@@ -20,8 +20,27 @@
 <div class="module-grid">
 <article class="module-card" data-admin-only hidden><span class="module-card-icon">♙</span><p class="section-kicker">QUẢN TRỊ</p><h2>Quản lý tài khoản</h2><p>Tạo tài khoản hàng loạt, quản lý nhóm Quản lý và danh sách học sinh theo lớp.</p><a class="text-link" href="quan-ly-tai-khoan.html">Mở quản lý tài khoản →</a></article>
 <article class="module-card"><span class="module-card-icon">◎</span><p class="section-kicker">HỒ SƠ</p><h2>Thông tin cá nhân</h2><p>Cập nhật tên hiển thị, ảnh đại diện và thông tin GenZ ID.</p><a class="text-link" href="ho-so.html">Mở hồ sơ →</a></article>
-<article class="module-card"><span class="module-card-icon">⌑</span><p class="section-kicker">BẢO MẬT</p><h2>Mật khẩu</h2><p>Đổi mật khẩu và quản lý các phiên đăng nhập của tài khoản.</p><span class="module-status">CHỜ KẾT NỐI AUTH</span></article>
+<article class="module-card security-card">
+<span class="module-card-icon">⌑</span><p class="section-kicker">BẢO MẬT</p><h2>Đổi mật khẩu và GenZ ID</h2>
+<p>Thành viên có thể đổi mật khẩu. Founder có thêm quyền đổi GenZ ID đăng nhập.</p>
+<form id="security-form" class="security-form" hidden>
+<label for="current-password">Mật khẩu hiện tại</label>
+<input class="form-control" id="current-password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu hiện tại">
+<label for="new-password">Mật khẩu mới <small>(để trống nếu không đổi)</small></label>
+<input class="form-control" id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="Ít nhất 8 ký tự">
+<label for="confirm-password">Xác nhận mật khẩu mới</label>
+<input class="form-control" id="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu mới">
+<div id="founder-id-wrap" hidden>
+<label for="new-genz-id">GenZ ID mới <small>(chỉ Founder)</small></label>
+<input class="form-control" id="new-genz-id" type="text" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9]{3,30}" placeholder="ID mới, không dấu, không khoảng trắng">
+<p class="form-message">Email đăng ký/khôi phục vẫn được giữ nguyên. ID mới sẽ dùng để đăng nhập.</p>
+</div>
+<button class="primary-action" id="security-submit" type="submit">Lưu thay đổi</button>
+<p class="form-message" id="security-message" role="status" aria-live="polite"></p>
+</form>
+<p class="module-status" id="security-login-hint">Đăng nhập để sử dụng tính năng này.</p>
+</article>
 <article class="module-card"><span class="module-card-icon">◉</span><p class="section-kicker">RIÊNG TƯ</p><h2>Quyền riêng tư</h2><p>Thiết lập thông tin hồ sơ được hiển thị với cộng đồng.</p><span class="module-status">ĐANG PHÁT TRIỂN</span></article>
 <article class="module-card"><span class="module-card-icon">♧</span><p class="section-kicker">THÔNG BÁO</p><h2>Tùy chọn thông báo</h2><p>Quản lý thông báo về bài viết, hoạt động và cập nhật hệ thống.</p><span class="module-status">ĐANG PHÁT TRIỂN</span></article>
 </div></section><p class="notice"><strong>Lưu ý bảo mật:</strong> Cài đặt chỉ tác động đến tài khoản sau khi đăng nhập hợp lệ. Không lưu mật khẩu trong trình duyệt hoặc mã nguồn.</p>
-</main><footer class="site-footer"><p>© 2026 GenZ Education. Cùng học tập, sáng tạo và phát triển.</p></footer><script type="module" src="assets/js/app.js"></script></body></html>
+</main><footer class="site-footer"><p>© 2026 GenZ Education. Cùng học tập, sáng tạo và phát triển.</p></footer><script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/modules/account-security.js"></script></body></html>
