@@ -30,6 +30,9 @@
 .brand-name { color: var(--ink-950); font-size: 1.22rem; font-weight: 800; letter-spacing: -.7px; white-space: nowrap; }
 .brand-name strong { color: var(--brand); font-weight: 900; }
 .primary-navigation { display: flex; flex: 1; align-items: center; justify-content: center; gap: 5px; }
+/* Keep the private Founder tool immediately before Settings on every viewport. */
+.primary-navigation .founder-only { order: 90; }
+.primary-navigation .settings-nav-link { order: 100; }
 .nav-link {
   position: relative;
   display: inline-flex;
