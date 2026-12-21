@@ -7,5 +7,5 @@
  */
 export const SUPABASE_CONFIG = Object.freeze({
   url: "https://nnuxdrkbgspjuogxvhfo.supabase.co",
-  publishableKey: "PASTE_SUPABASE_PUBLISHABLE_KEY_HERE"
+  publishableKey: "sb_publishable_wZpnwSEVXEbUFmSK4Ouvkw_6ZX2rVQL"
 });
