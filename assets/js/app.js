@@ -40,6 +40,15 @@ import { initializeAuth, signOut } from "./modules/auth.js";
   }));
 
   initializeAuth().then((state) => {
+    const updateRoleLinks = (authState) => {
+      const role = String(authState.user?.role || "").toLowerCase();
+      document.querySelectorAll("[data-admin-only]").forEach((el) => {
+        el.hidden = !["admin", "founder"].includes(role);
+      });
+    };
+    updateRoleLinks(state);
+    window.addEventListener("genz:auth-state", (event) => updateRoleLinks(event.detail || {}));
+
     const protectedArea = document.querySelector("[data-require-role]");
     if (!protectedArea) return;
 
