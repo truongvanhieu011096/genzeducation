@@ -39,8 +39,13 @@ export async function onRequest({ request, env }) {
   const phone = String(body.phone_number || "").trim();
   if (!fullName || fullName.length > 120) return json({ error: "Họ và tên phải có từ 1 đến 120 ký tự." }, 400);
   if (birthDate && !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return json({ error: "Ngày sinh không hợp lệ." }, 400);
-  if (birthDate && new Date(birthDate + "T00:00:00Z").toISOString().slice(0,10) !== birthDate)
-    return json({ error: "Ngày sinh không tồn tại." }, 400);
+  if (birthDate) {
+    const parsedDate = new Date(birthDate + "T00:00:00Z");
+    if (!Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10) !== birthDate)
+      return json({ error: "Ngày sinh không tồn tại." }, 400);
+    if (birthDate > new Date().toISOString().slice(0,10))
+      return json({ error: "Ngày sinh không thể nằm trong tương lai." }, 400);
+  }
   if (phone && !/^[+0-9() .-]{8,20}$/.test(phone)) return json({ error: "Số điện thoại không hợp lệ." }, 400);
 
   const response = await sb(env, "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id), {
