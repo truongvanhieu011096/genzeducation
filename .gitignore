@@ -1,0 +1,10 @@
+# Local-only configuration and environment files
+.env
+.env.*
+!.env.example
+assets/js/core/supabase-config.local.js
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
