@@ -39,7 +39,7 @@ async function authorize(request, env) {
   return { user: authUser, role };
 }
 
-function makeGenZId(fullName, className) {
+function makeGenZId(fullName, className, role) {
   const words = String(fullName).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/đ/gi, "d").toLowerCase().trim().split(/\s+/).filter(Boolean);
   if (words.length < 2) throw new Error("Họ tên phải có ít nhất hai thành phần.");
@@ -95,7 +95,7 @@ export async function onRequest({ request, env }) {
         : "student";
       if (!fullName || fullName.length > 120) throw new Error("Họ tên không hợp lệ.");
       if (role === "student" && !className) throw new Error("Học sinh cần có lớp.");
-      const genzId = makeGenZId(fullName, className);
+      const genzId = makeGenZId(fullName, className, role);
       const email = genzId + "@accounts.genzeducation.com";
 
       const existing = await supabaseFetch(
