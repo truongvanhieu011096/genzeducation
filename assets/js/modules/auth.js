@@ -88,11 +88,14 @@ export async function initializeAuth() {
     window.dispatchEvent(new CustomEvent("genz:auth-state", { detail: state }));
   };
 
+  let initialState;
   try {
-    publish(await getAuthState());
+    initialState = await getAuthState();
+    publish(initialState);
   } catch (error) {
     console.error("Không thể tải trạng thái đăng nhập:", error);
-    publish({ authenticated: false, configured: isSupabaseConfigured, user: null, error: true });
+    initialState = { authenticated: false, configured: isSupabaseConfigured, user: null, error: true };
+    publish(initialState);
   }
 
   if (supabase) {
@@ -124,4 +127,5 @@ export async function initializeAuth() {
       }, 0);
     });
   }
+  return initialState;
 }
