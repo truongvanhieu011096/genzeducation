@@ -40,7 +40,19 @@
 </form>
 <p class="module-status" id="security-login-hint">Đăng nhập để sử dụng tính năng này.</p>
 </article>
+<article class="module-card" data-admin-only hidden>
+<span class="module-card-icon">✦</span><p class="section-kicker">QUẢN TRỊ NỘI DUNG</p><h2>Pop-up chào mừng</h2>
+<p>Bật/tắt thông báo chào mừng toàn hệ thống, chỉnh nội dung và ảnh hiển thị.</p>
+<form id="welcome-settings-form" class="welcome-settings-form">
+<label class="welcome-toggle"><input type="checkbox" id="welcome-enabled"><span>Bật pop-up chào mừng</span></label>
+<label for="welcome-title-input">Tiêu đề</label><input class="form-control" id="welcome-title-input" maxlength="120" placeholder="Chào mừng bạn đến với GenZ Education!">
+<label for="welcome-message-input">Nội dung</label><textarea class="form-control" id="welcome-message-input" rows="4" maxlength="1000" placeholder="Nhập lời chào hoặc thông điệp..."></textarea>
+<label for="welcome-image-url">Đường dẫn ảnh Google Drive</label><input class="form-control" id="welcome-image-url" type="url" placeholder="Dán liên kết chia sẻ ảnh Google Drive">
+<p class="form-message">Trong Google Drive, đặt quyền chia sẻ ảnh thành “Bất kỳ ai có đường liên kết – Người xem”, sau đó dán đường dẫn vào đây.</p>
+<div class="welcome-image-preview" id="welcome-image-preview" hidden><img id="welcome-image-preview-img" alt="Xem trước ảnh chào mừng"></div>
+<button class="primary-action" type="submit" id="welcome-save">Lưu cấu hình pop-up</button><p class="form-message" id="welcome-settings-status" role="status" aria-live="polite"></p>
+</form></article>
 <article class="module-card"><span class="module-card-icon">◉</span><p class="section-kicker">RIÊNG TƯ</p><h2>Quyền riêng tư</h2><p>Thiết lập thông tin hồ sơ được hiển thị với cộng đồng.</p><span class="module-status">ĐANG PHÁT TRIỂN</span></article>
 <article class="module-card"><span class="module-card-icon">♧</span><p class="section-kicker">THÔNG BÁO</p><h2>Tùy chọn thông báo</h2><p>Quản lý thông báo về bài viết, hoạt động và cập nhật hệ thống.</p><span class="module-status">ĐANG PHÁT TRIỂN</span></article>
 </div></section><p class="notice"><strong>Lưu ý bảo mật:</strong> Cài đặt chỉ tác động đến tài khoản sau khi đăng nhập hợp lệ. Không lưu mật khẩu trong trình duyệt hoặc mã nguồn.</p>
-</main><footer class="site-footer"><p>© 2026 GenZ Education. Cùng học tập, sáng tạo và phát triển.</p></footer><script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/modules/account-security.js"></script></body></html>
+</main><footer class="site-footer"><p>© 2026 GenZ Education. Cùng học tập, sáng tạo và phát triển.</p></footer><script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/modules/account-security.js"></script><script type="module" src="assets/js/modules/welcome-settings.js"></script></body></html>
