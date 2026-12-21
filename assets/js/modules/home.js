@@ -193,6 +193,15 @@
       profileSave.textContent = "Lưu thay đổi";
     }
   });
+  // Đồng bộ hồ sơ theo trạng thái xác thực thật từ app.js.
+  // Trước đây khu vực hồ sơ chưa đăng ký lắng nghe sự kiện này nên luôn giữ nhãn mặc định "CHƯA ĐĂNG NHẬP".
+  window.addEventListener("genz:auth-state", event => {
+    loadMemberProfile(event.detail || {});
+  });
+  if (window.GENZ_AUTH_STATE) {
+    loadMemberProfile(window.GENZ_AUTH_STATE);
+  }
+
   function driveImageUrl(value) {
     const raw = String(value || "").trim();
     const match = raw.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
