@@ -122,45 +122,21 @@
     </section>
   </main>
 
-  <!-- Thẻ thành viên cố định ở góc dưới; nhấn để mở hồ sơ cá nhân. -->
-  <button class="member-card" id="member-card" type="button" aria-haspopup="dialog"
-          aria-controls="member-profile-dialog">
-    <span class="member-avatar" id="member-avatar" aria-hidden="true">G</span>
-    <span class="member-card-copy">
-      <span class="member-card-label">THẺ THÀNH VIÊN</span>
-      <strong id="member-card-name">Khách truy cập</strong>
-      <span id="member-card-role">GenZ Education</span>
-    </span>
-    <span class="member-card-arrow" aria-hidden="true">↗</span>
-  </button>
-
-  <!-- Hộp thoại hồ sơ; dữ liệu cá nhân được nạp từ tài khoản hiện hành. -->
-  <dialog class="profile-dialog" id="member-profile-dialog" aria-labelledby="profile-title">
-    <div class="dialog-header">
-      <div>
-        <p class="section-kicker">THÔNG TIN TÀI KHOẢN</p>
-        <h2 id="profile-title">Hồ sơ thành viên</h2>
-      </div>
-      <button class="dialog-close" id="profile-close" type="button" aria-label="Đóng hồ sơ">×</button>
-    </div>
-    <div class="profile-summary">
-      <span class="profile-avatar" id="profile-avatar" aria-hidden="true">G</span>
-      <div>
-        <strong id="profile-full-name">Khách truy cập</strong>
-        <p id="profile-role">Chưa đăng nhập</p>
-      </div>
-    </div>
-    <dl class="profile-details">
-      <div><dt>GenZ ID</dt><dd id="profile-genz-id">—</dd></div>
-      <div><dt>Họ và tên</dt><dd id="profile-name-value">—</dd></div>
-      <div><dt>Chức vụ</dt><dd id="profile-position">—</dd></div>
-      <div><dt>Trạng thái hồ sơ</dt><dd id="profile-status">Khách</dd></div>
-    </dl>
-    <p class="profile-note" id="profile-note">Đăng nhập để xem đầy đủ thông tin thành viên.</p>
-    <div class="profile-actions">
-      <a class="primary-action" id="profile-login-link" href="dang-nhap.html">Đăng nhập</a>
-      <a class="secondary-action" id="profile-edit-link" href="ho-so.html" hidden>Chỉnh sửa hồ sơ</a>
-    </div>
+  <section class="member-card-section" aria-labelledby="member-card-heading">
+    <div class="member-card-heading"><div><p class="section-kicker">DẤU ẤN CỘNG ĐỒNG</p><h2 id="member-card-heading">Thẻ thành viên GenZ</h2><p class="section-description">Thẻ định danh thành viên trong hệ sinh thái GenZ Education.</p></div><span class="member-card-level" id="member-card-level">GUEST</span></div>
+    <article class="member-bank-card tier-guest" id="member-bank-card" aria-label="Thẻ thành viên GenZ Education">
+      <div class="bank-card-top"><span class="bank-card-brand">GenZ <strong>Education</strong></span><span class="bank-card-kind">MEMBERSHIP</span></div>
+      <div class="bank-card-chip" aria-hidden="true"><span></span></div>
+      <div class="bank-card-member"><span class="bank-card-caption">CARDHOLDER</span><strong id="member-card-name">Khách truy cập</strong></div>
+      <div class="bank-card-bottom"><div><span class="bank-card-caption">GENZ MEMBER ID</span><strong id="member-card-id">GUEST</strong></div><div class="bank-card-tier"><span class="bank-card-caption">MEMBERSHIP TIER</span><strong id="member-card-role">GUEST</strong></div><span class="bank-card-contactless" aria-hidden="true">)))</span></div>
+      <span class="bank-card-watermark" aria-hidden="true">GZ</span>
+    </article>
+    <p class="member-card-footnote" id="member-card-note">Đăng nhập để kích hoạt thẻ thành viên và hiển thị cấp bậc tài khoản.</p>
+  </section>
+  <dialog class="welcome-popup" id="welcome-popup" aria-labelledby="welcome-popup-title">
+    <button class="welcome-popup-close" id="welcome-popup-close" type="button" aria-label="Đóng thông báo">×</button>
+    <img id="welcome-popup-image" alt="" hidden>
+    <div class="welcome-popup-copy"><p class="section-kicker">GENZ EDUCATION • THÔNG ĐIỆP</p><h2 id="welcome-popup-title">Chào mừng bạn!</h2><p id="welcome-popup-message"></p></div>
   </dialog>
 
   <footer class="site-footer">
