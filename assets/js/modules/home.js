@@ -77,7 +77,7 @@
 
   function driveImageUrl(value) {
     const raw = String(value || "").trim();
-    const match = raw.match(/drive\\.google\\.com\\/(?:file\\/d\\/|open\\?id=|uc\\?id=)([a-zA-Z0-9_-]+)/);
+    const match = raw.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
     return match ? "https://drive.google.com/uc?export=view&id=" + match[1] : raw;
   }
   async function loadWelcomePopup() {
