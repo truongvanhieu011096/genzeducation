@@ -28,9 +28,6 @@ export async function onRequest({ request, env }) {
   if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY || !env.SUPABASE_SERVICE_ROLE_KEY)
     return json({ error: "API chưa được cấu hình đủ biến môi trường Supabase." }, 503);
   if (!["GET", "PUT"].includes(request.method)) return json({ error: "Method not allowed." }, 405);
-  const access = await authorize(request, env);
-  if (access.error) return json({ error: access.error }, 403);
-
   const path = "/rest/v1/genz_site_settings?id=eq.welcome&select=id,welcome_enabled,welcome_title,welcome_message,welcome_image_url,updated_at";
   if (request.method === "GET") {
     const response = await sb(env, path, {}, true);
@@ -44,6 +41,9 @@ export async function onRequest({ request, env }) {
       image_url: row.welcome_image_url || ""
     });
   }
+
+  const access = await authorize(request, env);
+  if (access.error) return json({ error: access.error }, 403);
 
   let body;
   try { body = await request.json(); } catch { return json({ error: "Dữ liệu gửi lên không hợp lệ." }, 400); }
