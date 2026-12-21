@@ -51,6 +51,28 @@
   const memberNote = document.getElementById("member-card-note");
   const welcomeDialog = document.getElementById("welcome-popup");
   const welcomeClose = document.getElementById("welcome-popup-close");
+  const literatureQuote = document.getElementById("literature-quote");
+  const literatureSource = document.getElementById("literature-source");
+  const literatureNext = document.getElementById("literature-next");
+  const literatureQuotes = [
+    { quote: "Thiện căn ở tại lòng ta,<br>Chữ tâm kia mới bằng ba chữ tài.", source: "Nguyễn Du · Truyện Kiều" },
+    { quote: "Người buồn cảnh có vui đâu bao giờ.", source: "Nguyễn Du · Truyện Kiều" },
+    { quote: "Việc nhân nghĩa cốt ở yên dân.", source: "Nguyễn Trãi · Bình Ngô đại cáo" },
+    { quote: "Đem đại nghĩa để thắng hung tàn,<br>Lấy chí nhân để thay cường bạo.", source: "Nguyễn Trãi · Bình Ngô đại cáo" },
+    { quote: "Nam quốc sơn hà Nam đế cư,<br>Tiệt nhiên định phận tại thiên thư.", source: "Tương truyền Lý Thường Kiệt · Nam quốc sơn hà" },
+    { quote: "Đau đớn thay phận đàn bà,<br>Lời rằng bạc mệnh cũng là lời chung.", source: "Nguyễn Du · Truyện Kiều" },
+    { quote: "Sống đã rồi hãy viết, hãy hòa mình vào cuộc sống vĩ đại của nhân dân.", source: "Nam Cao · Trích dẫn về quan niệm sáng tác" }
+  ];
+  let literatureIndex = 0;
+  function showLiteratureQuote(next = false) {
+    if (!literatureQuote || !literatureSource) return;
+    if (next) literatureIndex = (literatureIndex + 1) % literatureQuotes.length;
+    const item = literatureQuotes[literatureIndex];
+    literatureQuote.innerHTML = item.quote;
+    literatureSource.textContent = item.source;
+  }
+  if (literatureNext) literatureNext.addEventListener("click", () => showLiteratureQuote(true));
+  showLiteratureQuote();
 
   function applyMemberCard(state = {}) {
     const user = state.user || {};
