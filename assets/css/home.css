@@ -13,8 +13,8 @@
   width: 100%;
   border-bottom: 1px solid rgba(231, 230, 246, .82);
   background: rgba(255, 255, 255, .91);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .header-inner {
   display: flex;
@@ -137,7 +137,7 @@
   box-shadow: 0 12px 36px rgba(45, 43, 105, .18);
   text-align: left;
   cursor: pointer;
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
   transition: transform var(--transition), box-shadow var(--transition);
 }
 .member-card:hover { transform: translateY(-4px); box-shadow: 0 17px 42px rgba(45, 43, 105, .22); }
