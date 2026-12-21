@@ -1,15 +1,57 @@
-/* Shared bootstrap. Authentication and authorization must come from a verified backend session. */
+/* Shared bootstrap: one Supabase client and one verified auth state for all pages. */
 import { supabase, isSupabaseConfigured } from "./core/supabase-client.js";
+import { initializeAuth, signOut } from "./modules/auth.js";
 
-(() => {"use strict";
-window.genzSupabase = supabase;
-window.genzSupabaseConfigured = isSupabaseConfigured;
+(() => {
+  "use strict";
+  window.genzSupabase = supabase;
+  window.genzSupabaseConfigured = isSupabaseConfigured;
 
-document.querySelectorAll(".current-year").forEach(el => el.textContent = new Date().getFullYear());
-const toggle=document.querySelector(".nav-toggle"), nav=document.querySelector("#primary-navigation");
-if(toggle&&nav) toggle.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");toggle.setAttribute("aria-expanded",String(open));});
+  document.querySelectorAll(".current-year, #current-year").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
 
-window.dispatchEvent(new CustomEvent("genz:app-ready", {
-  detail: { supabaseConfigured: isSupabaseConfigured }
-}));
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector("#primary-navigation");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  const logoutButton = document.getElementById("logout-button");
+  if (logoutButton) {
+    logoutButton.addEventListener("click", async () => {
+      logoutButton.disabled = true;
+      try {
+        await signOut();
+        window.location.href = "index.html";
+      } catch (error) {
+        console.error(error);
+        logoutButton.disabled = false;
+        alert("Đăng xuất chưa thành công. Vui lòng thử lại.");
+      }
+    });
+  }
+
+  window.dispatchEvent(new CustomEvent("genz:app-ready", {
+    detail: { supabaseConfigured: isSupabaseConfigured }
+  }));
+
+  initializeAuth().then((state) => {
+    const protectedArea = document.querySelector("[data-require-role]");
+    if (!protectedArea) return;
+
+    const allowedRoles = String(protectedArea.dataset.requireRole || "")
+      .split(",").map((role) => role.trim().toLowerCase()).filter(Boolean);
+
+    if (!state.authenticated) {
+      window.location.replace("dang-nhap.html");
+      return;
+    }
+    if (!allowedRoles.includes(String(state.user?.role || "").toLowerCase())) {
+      window.location.replace("index.html");
+    }
+  });
 })();
