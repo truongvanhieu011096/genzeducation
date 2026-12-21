@@ -184,7 +184,8 @@
       const state = window.GENZ_AUTH_STATE || {};
       renderProfile(result.profile, state.user || {});
       if (memberName) memberName.textContent = result.profile.full_name || "";
-      if (profileMessage) profileMessage.textContent = "Đã cập nhật thông tin cá nhân.";
+      const hint = document.getElementById("member-profile-hint");
+      if (hint) { hint.hidden = false; hint.textContent = "Đã cập nhật thông tin cá nhân."; }
     } catch (error) {
       if (profileMessage) profileMessage.textContent = error.message;
     } finally {
