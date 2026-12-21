@@ -42,6 +42,13 @@ import { initializeAuth, signOut } from "./modules/auth.js";
   initializeAuth().then((state) => {
     const updateRoleLinks = (authState) => {
       const role = String(authState.user?.role || "").toLowerCase();
+      const loggedIn = Boolean(authState.authenticated && authState.user);
+      document.querySelectorAll(".login-link").forEach((el) => { el.hidden = loggedIn; });
+      document.querySelectorAll("#account-button").forEach((el) => { el.hidden = !loggedIn; });
+      document.querySelectorAll("#logout-button").forEach((el) => { el.hidden = !loggedIn; });
+      const name = authState.user?.full_name || authState.user?.genz_id || "Tài khoản";
+      document.querySelectorAll("#header-user-name").forEach((el) => { el.textContent = name; });
+      document.querySelectorAll(".account-avatar").forEach((el) => { el.textContent = name.trim().charAt(0).toUpperCase() || "G"; });
       document.querySelectorAll("[data-admin-only]").forEach((el) => {
         el.hidden = !["admin", "founder"].includes(role);
       });
