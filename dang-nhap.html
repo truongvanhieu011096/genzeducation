@@ -57,7 +57,23 @@
           : "index.html";
       } catch (error) {
         console.error("Login failed:", error);
-        message.textContent = "Không thể đăng nhập. Hãy kiểm tra tên đăng nhập/email và mật khẩu, sau đó thử lại.";
+        const detail = String(error?.message || "");
+        const code = String(error?.code || "");
+        let friendly = "Đăng nhập chưa thành công.";
+        if (/invalid login credentials/i.test(detail)) {
+          friendly = "Email hoặc mật khẩu không chính xác. Hãy thử đăng nhập bằng email thay vì tên đăng nhập.";
+        } else if (/email not confirmed/i.test(detail)) {
+          friendly = "Email chưa được xác nhận. Hãy vào Supabase → Authentication → Users, mở tài khoản và xác nhận email.";
+        } else if (/failed to fetch|network|load failed/i.test(detail)) {
+          friendly = "Không kết nối được Supabase. Hãy kiểm tra mạng và cấu hình dự án.";
+        } else if (/invalid api key|api key/i.test(detail)) {
+          friendly = "Supabase Publishable key có vẻ không hợp lệ. Cần kiểm tra lại cấu hình.";
+        } else if (/permission denied|row-level security|violates row-level security/i.test(detail)) {
+          friendly = "Đăng nhập có thể đã thành công nhưng quyền đọc hồ sơ đang bị RLS từ chối.";
+        } else if (detail) {
+          friendly = detail;
+        }
+        message.textContent = code ? friendly + " (Mã lỗi: " + code + ")" : friendly;
         message.classList.add("is-error");
         submit.disabled = false;
         submit.textContent = "Đăng nhập";
