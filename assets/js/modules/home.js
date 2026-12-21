@@ -75,6 +75,123 @@
   window.addEventListener("genz:auth-state", event => applyMemberCard(event.detail || {}));
   applyMemberCard(window.GENZ_AUTH_STATE || {});
 
+  const profilePanel = document.getElementById("member-profile-panel");
+  const profileView = document.getElementById("member-profile-view");
+  const profileForm = document.getElementById("member-profile-form");
+  const profileEdit = document.getElementById("member-profile-edit");
+  const profileCancel = document.getElementById("member-profile-cancel");
+  const profileSave = document.getElementById("member-profile-save");
+  const profileMessage = document.getElementById("member-profile-message");
+  const profileStatus = document.getElementById("member-profile-status");
+  let activeProfile = null;
+  let activeUserId = null;
+
+  const roleLabels = {
+    founder: "Founder", admin: "Quản trị viên", moderator: "Kiểm duyệt viên",
+    teacher: "Giáo viên", student: "Học sinh", member: "Thành viên"
+  };
+  function formatBirthday(value) {
+    if (!value) return "Chưa cập nhật";
+    const parts = String(value).split("-");
+    if (parts.length !== 3) return "Chưa cập nhật";
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+  }
+  function renderProfile(profile, user) {
+    activeProfile = profile;
+    activeUserId = user?.id || null;
+    const signedIn = Boolean(activeUserId);
+    const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value || "—"; };
+    set("member-profile-name", profile?.full_name || user?.full_name || "—");
+    set("member-profile-birthday", formatBirthday(profile?.birth_date));
+    set("member-profile-phone", profile?.phone_number || "Chưa cập nhật");
+    set("member-profile-role", roleLabels[normalizeRole(profile?.role || user?.role)] || "Thành viên");
+    if (profileStatus) profileStatus.textContent = signedIn ? "THÀNH VIÊN" : "CHƯA ĐĂNG NHẬP";
+    if (profileEdit) profileEdit.hidden = !signedIn;
+    if (profileForm) profileForm.hidden = true;
+    if (profileView) profileView.hidden = false;
+    const hint = document.getElementById("member-profile-hint");
+    if (hint) hint.hidden = signedIn;
+    const greeting = document.getElementById("birthday-greeting");
+    if (greeting) {
+      const birthday = profile?.birth_date ? String(profile.birth_date).slice(5) : "";
+      const today = new Date();
+      const todayKey = String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+      greeting.hidden = !(signedIn && birthday && birthday === todayKey);
+      if (!greeting.hidden) greeting.textContent = "🎉 Chúc mừng sinh nhật " + (profile?.full_name || user?.full_name || "bạn") + "! GenZ Education chúc bạn tuổi mới thật nhiều niềm vui, sức khỏe và thành công!";
+    }
+  }
+  async function loadMemberProfile(state) {
+    const user = state.user || {};
+    if (!state.authenticated || !user.id) {
+      renderProfile(null, null);
+      setProfileSignedOut();
+      return;
+    }
+    if (profileStatus) profileStatus.textContent = "ĐANG TẢI…";
+    try {
+      const { data } = await window.genzSupabase.auth.getSession();
+      const response = await fetch("/api/member-profile", {
+        headers: { authorization: "Bearer " + data.session?.access_token },
+        cache: "no-store"
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Không tải được hồ sơ.");
+      renderProfile(result.profile, user);
+    } catch (error) {
+      if (profileStatus) profileStatus.textContent = "CHƯA TẢI ĐƯỢC";
+      const hint = document.getElementById("member-profile-hint");
+      if (hint) { hint.hidden = false; hint.textContent = error.message; }
+    }
+  }
+  function setProfileSignedOut() {
+    if (profileStatus) profileStatus.textContent = "CHƯA ĐĂNG NHẬP";
+    if (profileEdit) profileEdit.hidden = true;
+    const hint = document.getElementById("member-profile-hint");
+    if (hint) { hint.hidden = false; hint.textContent = "Đăng nhập để xem và cập nhật hồ sơ cá nhân."; }
+    const greeting = document.getElementById("birthday-greeting");
+    if (greeting) greeting.hidden = true;
+  }
+  function openProfileEditor() {
+    if (!activeProfile || !profileForm) return;
+    document.getElementById("member-edit-name").value = activeProfile.full_name || "";
+    document.getElementById("member-edit-birthday").value = activeProfile.birth_date || "";
+    document.getElementById("member-edit-phone").value = activeProfile.phone_number || "";
+    if (profileMessage) profileMessage.textContent = "";
+    profileView.hidden = true;
+    profileForm.hidden = false;
+  }
+  if (profileEdit) profileEdit.addEventListener("click", openProfileEditor);
+  if (profileCancel) profileCancel.addEventListener("click", () => { profileForm.hidden = true; profileView.hidden = false; });
+  if (profileForm) profileForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!activeUserId) return;
+    profileSave.disabled = true;
+    profileSave.textContent = "Đang lưu…";
+    if (profileMessage) profileMessage.textContent = "";
+    try {
+      const { data } = await window.genzSupabase.auth.getSession();
+      const response = await fetch("/api/member-profile", {
+        method: "PATCH",
+        headers: { "content-type": "application/json", authorization: "Bearer " + data.session?.access_token },
+        body: JSON.stringify({
+          full_name: document.getElementById("member-edit-name").value,
+          birth_date: document.getElementById("member-edit-birthday").value,
+          phone_number: document.getElementById("member-edit-phone").value
+        })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Không lưu được hồ sơ.");
+      const state = window.GENZ_AUTH_STATE || {};
+      renderProfile(result.profile, state.user || {});
+      if (memberName) memberName.textContent = result.profile.full_name || "";
+      if (profileMessage) profileMessage.textContent = "Đã cập nhật thông tin cá nhân.";
+    } catch (error) {
+      if (profileMessage) profileMessage.textContent = error.message;
+    } finally {
+      profileSave.disabled = false;
+      profileSave.textContent = "Lưu thay đổi";
+    }
+  });
   function driveImageUrl(value) {
     const raw = String(value || "").trim();
     const match = raw.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
