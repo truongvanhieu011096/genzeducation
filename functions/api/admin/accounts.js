@@ -46,9 +46,12 @@ function makeGenZId(fullName, className, role) {
   const first = words[0][0];
   const middle = words.slice(1, -1).map(word => word[0]).join("");
   const last = words[words.length - 1].replace(/[^a-z0-9]/g, "");
-  const classCode = String(className).replace(/\s+/g, "").replace("/", "");
-  if (!/^([1-9]|1[0-2])\/[0-9]{1,2}$/.test(String(className).trim())) {
-    throw new Error("Lớp phải có dạng khối/lớp, ví dụ 6/10.");
+  let classCode = "";
+  if (role === "student") {
+    if (!/^([1-9]|1[0-2])\/[0-9]{1,2}$/.test(String(className).trim())) {
+      throw new Error("Lớp phải có dạng khối/lớp, ví dụ 6/10.");
+    }
+    classCode = String(className).replace(/\s+/g, "").replace("/", "");
   }
   return normalizeId(first + middle + last + classCode);
 }
