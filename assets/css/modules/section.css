@@ -40,3 +40,14 @@
 .form-message{color:var(--ink-500);font-size:.85rem;line-height:1.5}
 @media(max-width:820px){.section-main{width:calc(100% - 32px);margin-top:22px}.section-hero{min-height:220px;padding:32px}.section-hero-art{width:130px;height:130px;flex-basis:130px}.section-hero-art span{width:68px;height:68px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.section-main{width:calc(100% - 28px)}.section-hero{min-height:0;padding:29px 24px}.section-hero-art{position:absolute;right:-34px;bottom:-38px;width:125px;height:125px;opacity:.5}.section-hero-copy{position:relative;z-index:1}.section-hero h1{max-width:90%;font-size:2rem}.section-hero .hero-description{max-width:92%;font-size:.94rem}.module-grid{grid-template-columns:1fr}.module-card{min-height:205px;padding:21px}.auth-card{padding:25px}}
+
+.security-card{grid-column:span 2}
+.security-form{display:grid;width:100%;gap:10px;margin-top:8px}
+.security-form label{color:var(--ink-700);font-size:.88rem;font-weight:800}
+.security-form .form-control{width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink-900);font:inherit}
+.security-form .primary-action{min-height:44px;padding:10px 16px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:900;cursor:pointer}
+.security-form .primary-action:disabled{opacity:.6;cursor:wait}
+.security-form [hidden],#founder-id-wrap[hidden]{display:none!important}
+.security-form small{color:var(--ink-500);font-weight:500}
+@media(max-width:820px){.security-card{grid-column:span 2}}
+@media(max-width:560px){.security-card{grid-column:auto}}
