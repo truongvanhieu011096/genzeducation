@@ -9,6 +9,24 @@ const FOUNDER_LOGIN = Object.freeze({
   genzedu: "thayhieugenz@gmail.com"
 });
 
+export async function requestPasswordReset(email) {
+  if (!isSupabaseConfigured || !supabase) {
+    throw new Error("Hệ thống xác thực chưa được cấu hình.");
+  }
+  const value = String(email || "").trim();
+  if (!value.includes("@")) throw new Error("Hãy nhập địa chỉ email đã đăng ký.");
+  const redirectTo = new URL("../dat-lai-mat-khau.html", window.location.href).href;
+  const { error } = await supabase.auth.resetPasswordForEmail(value, { redirectTo });
+  if (error) throw error;
+}
+
+export async function updatePassword(password) {
+  if (!isSupabaseConfigured || !supabase) throw new Error("Hệ thống xác thực chưa được cấu hình.");
+  const { data, error } = await supabase.auth.updateUser({ password });
+  if (error) throw error;
+  return data;
+}
+
 export async function signInWithIdentifier(identifier, password) {
   if (!isSupabaseConfigured || !supabase) {
     throw new Error("Hệ thống xác thực chưa được cấu hình. Vui lòng thử lại sau.");
