@@ -119,63 +119,29 @@
 .text-link span { transition: transform var(--transition); }
 .text-link:hover span { transform: translateX(4px); }
 
-/* Thẻ thành viên nổi ở góc dưới bên phải, mở hộp thoại hồ sơ. */
-.member-card {
-  position: fixed;
-  z-index: 900;
-  right: max(24px, calc((100vw - var(--container)) / 2));
-  bottom: 22px;
-  display: flex;
-  width: min(310px, calc(100vw - 32px));
-  min-height: 78px;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 15px;
-  border: 1px solid rgba(255,255,255,.85);
-  border-radius: 20px;
-  background: rgba(255,255,255,.94);
-  box-shadow: 0 12px 36px rgba(45, 43, 105, .18);
-  text-align: left;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-.member-card:hover { transform: translateY(-4px); box-shadow: 0 17px 42px rgba(45, 43, 105, .22); }
-.member-avatar, .profile-avatar { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 16px; background: linear-gradient(140deg, #a79dff, #6258d9); color: #fff; font-size: 1.25rem; font-weight: 900; }
-.member-card-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: flex-start; line-height: 1.35; }
-.member-card-label { color: var(--brand); font-size: .65rem; font-weight: 900; letter-spacing: 1.15px; }
-.member-card-copy strong { max-width: 100%; overflow: hidden; color: var(--ink-950); font-size: .95rem; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
-.member-card-copy > span:last-child { color: var(--ink-500); font-size: .78rem; }
-.member-card-arrow { color: var(--brand); font-size: 1.1rem; font-weight: 900; }
-
-/* Hộp thoại hồ sơ thành viên. */
-.profile-dialog {
-  width: min(520px, calc(100% - 32px));
-  max-width: 520px;
-  max-height: min(88vh, 760px);
-  overflow: auto;
-  padding: 26px;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 26px;
-  background: #fff;
-  color: var(--ink-800);
-  box-shadow: var(--shadow-lg);
-}
-.profile-dialog::backdrop { background: rgba(31, 29, 69, .48); backdrop-filter: blur(5px); }
-.dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.dialog-close { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 12px; background: #f2f1fa; color: var(--ink-700); cursor: pointer; font-size: 1.55rem; line-height: 1; }
-.dialog-close:hover { background: #e9e6ff; color: var(--brand-dark); }
-.profile-summary { display: flex; align-items: center; gap: 14px; margin: 24px 0 18px; padding: 16px; border-radius: 18px; background: linear-gradient(120deg, #f3f1ff, #f4fbff); }
-.profile-avatar { width: 58px; height: 58px; border-radius: 19px; font-size: 1.5rem; }
-.profile-summary strong { color: var(--ink-950); font-size: 1.08rem; font-weight: 900; }
-.profile-summary p { margin: 2px 0 0; color: var(--ink-500); font-size: .88rem; }
-.profile-details { display: grid; gap: 0; margin: 0; }
-.profile-details > div { display: flex; justify-content: space-between; gap: 18px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
-.profile-details dt { color: var(--ink-500); font-size: .9rem; }
-.profile-details dd { margin: 0; color: var(--ink-800); font-size: .9rem; font-weight: 900; text-align: right; overflow-wrap: anywhere; }
-.profile-note { margin: 16px 0 0; color: var(--ink-500); font-size: .87rem; }
-.profile-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-
+/* Membership card: physical bank-card proportions, embedded at the bottom of the page. */
+.member-card-section{margin:clamp(34px,4vw,58px) 0 0;padding:clamp(22px,2.8vw,40px);border:1px solid rgba(255,255,255,.9);border-radius:clamp(22px,2.5vw,34px);background:linear-gradient(125deg,rgba(255,255,255,.94),rgba(242,240,255,.88) 52%,rgba(232,249,255,.9));box-shadow:0 14px 42px rgba(69,68,143,.075)}
+.member-card-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.member-card-heading h2{margin:0;color:var(--ink-950);font-size:clamp(1.4rem,2.5vw,2rem);font-weight:900}
+.member-card-level{padding:7px 13px;border:1px solid #d9d4ff;border-radius:999px;background:#f0edff;color:#5940c9;font-size:.72rem;font-weight:900;letter-spacing:1px}
+.member-bank-card{position:relative;isolation:isolate;display:flex;width:min(100%,680px);min-height:clamp(210px,27vw,285px);flex-direction:column;justify-content:space-between;overflow:hidden;padding:clamp(22px,3.2vw,36px);border:1px solid rgba(255,255,255,.42);border-radius:clamp(19px,2vw,27px);background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.28),transparent 24%),linear-gradient(118deg,#29274f 0%,#48418d 48%,#7869c8 100%);color:#fff;box-shadow:0 22px 48px rgba(42,37,105,.25),inset 0 1px 0 rgba(255,255,255,.28)}
+.member-bank-card::before,.member-bank-card::after{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.14);border-radius:50%;content:""}
+.member-bank-card::before{width:370px;height:370px;right:-90px;top:-245px}.member-bank-card::after{width:430px;height:430px;right:5%;bottom:-360px;border-style:dashed}
+.bank-card-top,.bank-card-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bank-card-brand{font-size:1.12rem;font-weight:800;letter-spacing:-.5px}.bank-card-brand strong{color:#bcefff}.bank-card-kind{color:rgba(255,255,255,.68);font-size:.65rem;font-weight:900;letter-spacing:1.8px}
+.bank-card-chip{position:relative;width:48px;height:36px;margin:8px 0;border:1px solid rgba(255,232,174,.8);border-radius:8px;background:linear-gradient(135deg,#f7e5b4,#b9a477 55%,#f8e8bd);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.bank-card-chip span{position:absolute;inset:0 15px;border-right:1px solid rgba(110,91,51,.35);border-left:1px solid rgba(110,91,51,.35)}.bank-card-chip::before,.bank-card-chip::after{position:absolute;top:11px;right:0;left:0;border-top:1px solid rgba(110,91,51,.35);content:""}.bank-card-chip::after{top:22px}
+.bank-card-member,.bank-card-bottom>div{display:flex;flex-direction:column;gap:3px}.bank-card-caption{color:rgba(255,255,255,.62);font-size:.6rem;font-weight:900;letter-spacing:1.55px}.bank-card-member strong{max-width:100%;overflow:hidden;color:#fff;font-size:clamp(1.05rem,2.1vw,1.4rem);font-weight:900;letter-spacing:.5px;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.bank-card-bottom{justify-content:flex-start}.bank-card-bottom>div{min-width:0}.bank-card-bottom>div strong{color:#fff;font-size:.83rem;font-weight:900;letter-spacing:1.1px}.bank-card-tier{margin-left:auto;text-align:right}.bank-card-contactless{color:rgba(255,255,255,.75);font-size:1.6rem;letter-spacing:-7px;transform:rotate(90deg)}.bank-card-watermark{position:absolute;z-index:-1;right:30px;bottom:4px;color:rgba(255,255,255,.07);font-size:clamp(6rem,15vw,11rem);font-weight:1000;letter-spacing:-12px;line-height:1}
+.member-bank-card.tier-founder{background:radial-gradient(circle at 85% 10%,rgba(255,224,148,.32),transparent 25%),linear-gradient(118deg,#171923,#34313f 48%,#9b7840)}
+.member-bank-card.tier-admin{background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.28),transparent 25%),linear-gradient(118deg,#263449,#526b88 52%,#9aabc1)}
+.member-bank-card.tier-teacher{background:radial-gradient(circle at 85% 10%,rgba(255,229,160,.3),transparent 25%),linear-gradient(118deg,#50371f,#9c6d37 52%,#d0ae6c)}
+.member-bank-card.tier-student{background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.25),transparent 25%),linear-gradient(118deg,#24465c,#347d9a 52%,#76b8c6)}
+.member-bank-card.tier-member{background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.25),transparent 25%),linear-gradient(118deg,#29274f,#48418d 48%,#7869c8)}
+.member-card-footnote{margin:13px 0 0;color:var(--ink-500);font-size:.84rem}
+.welcome-popup{position:fixed;width:min(620px,calc(100% - 28px));max-width:620px;max-height:88vh;overflow:auto;padding:0;border:1px solid rgba(255,255,255,.8);border-radius:25px;background:#fff;color:var(--ink-800);box-shadow:0 28px 90px rgba(30,25,80,.32)}
+.welcome-popup::backdrop{background:rgba(24,22,56,.62);backdrop-filter:blur(5px)}.welcome-popup>img{width:100%;max-height:55vh;object-fit:contain;background:#f5f5fb}.welcome-popup-copy{padding:25px 28px 30px}.welcome-popup-copy h2{margin:0;color:var(--ink-950);font-size:1.5rem;font-weight:900}.welcome-popup-copy p:last-child{margin:8px 0 0;color:var(--ink-600);white-space:pre-line}.welcome-popup-close{position:absolute;z-index:2;top:12px;right:12px;display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(30,27,63,.65);color:#fff;font-size:1.5rem;cursor:pointer}
+@media(max-width:560px){.member-card-section{padding:20px 15px}.member-card-heading{align-items:flex-start}.member-bank-card{min-height:215px;padding:21px 18px}.bank-card-bottom{gap:9px}.bank-card-caption{font-size:.53rem}.bank-card-bottom>div strong{font-size:.7rem}.bank-card-contactless{font-size:1.2rem}.welcome-popup-copy{padding:22px 20px 25px}}
 .site-footer { width: min(var(--container), calc(100% - 48px)); margin: 0 auto; padding: 24px 0 30px; border-top: 1px solid var(--line); color: var(--ink-400); font-size: .82rem; text-align: center; }
 .site-footer p { margin: 0; }
 
