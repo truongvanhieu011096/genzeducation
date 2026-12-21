@@ -1,0 +1,41 @@
+const json = (data, status = 200) => new Response(JSON.stringify(data), {
+  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+});
+const normalizeId = value => String(value || "").trim().toLowerCase().normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]/g, "");
+
+export async function onRequest({ request, env }) {
+  if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
+  if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY || !env.SUPABASE_SERVICE_ROLE_KEY)
+    return json({ error: "API chưa được cấu hình đủ biến môi trường Supabase." }, 503);
+  let payload;
+  try { payload = await request.json(); } catch { return json({ error: "Dữ liệu đăng nhập không hợp lệ." }, 400); }
+  const genzId = normalizeId(payload.identifier);
+  const password = String(payload.password || "");
+  if (genzId.length < 3 || genzId.length > 64 || !password) return json({ error: "ID hoặc mật khẩu không hợp lệ." }, 400);
+
+  const adminKey = env.SUPABASE_SERVICE_ROLE_KEY;
+  const profileResponse = await fetch(env.SUPABASE_URL +
+    "/rest/v1/profiles?genz_id=eq." + encodeURIComponent(genzId) + "&select=id,role&limit=1", {
+      headers: { apikey: adminKey, authorization: "Bearer " + adminKey }
+    });
+  if (!profileResponse.ok) return json({ error: "Không thể xác minh thông tin đăng nhập." }, 502);
+  const profiles = await profileResponse.json();
+  if (!profiles.length) return json({ error: "Tên đăng nhập hoặc mật khẩu không chính xác." }, 401);
+
+  const userResponse = await fetch(env.SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(profiles[0].id), {
+    headers: { apikey: adminKey, authorization: "Bearer " + adminKey }
+  });
+  if (!userResponse.ok) return json({ error: "Không thể xác minh tài khoản." }, 502);
+  const user = await userResponse.json();
+  if (!user.email) return json({ error: "Tài khoản chưa có email đăng nhập." }, 400);
+
+  const tokenResponse = await fetch(env.SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+    method: "POST",
+    headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, "content-type": "application/json" },
+    body: JSON.stringify({ email: user.email, password })
+  });
+  const tokenData = await tokenResponse.json();
+  if (!tokenResponse.ok) return json({ error: "Tên đăng nhập hoặc mật khẩu không chính xác." }, 401);
+  return json(tokenData);
+}
