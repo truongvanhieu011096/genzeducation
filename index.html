@@ -58,13 +58,12 @@
         <h1 id="welcome-title">Chào mừng bạn đến với GenZ Education!</h1>
         <p id="welcome-message">Một không gian học tập, sáng tạo và kết nối dành cho cộng đồng GenZ.</p>
       </div>
-      <div class="welcome-art" aria-hidden="true">
-        <span class="art-orbit orbit-one"></span>
-        <span class="art-orbit orbit-two"></span>
-        <span class="art-star star-one">✦</span>
-        <span class="art-star star-two">✧</span>
-        <span class="art-book">✎</span>
-      </div>
+      <aside class="welcome-literature" aria-label="Trích dẫn văn học">
+        <div class="welcome-literature-heading"><span class="literature-mark" aria-hidden="true">❝</span><span>GÓC VĂN HỌC</span></div>
+        <blockquote class="literature-quote" id="literature-quote">Thiện căn ở tại lòng ta,<br>Chữ tâm kia mới bằng ba chữ tài.</blockquote>
+        <p class="literature-source" id="literature-source">Nguyễn Du · Truyện Kiều</p>
+        <button class="literature-next" id="literature-next" type="button">Khám phá câu nói khác <span aria-hidden="true">→</span></button>
+      </aside>
     </section>
 
     <!-- Bảng tin chính thức: nội dung sẽ được tải từ dữ liệu do Admin quản lý. -->
@@ -140,7 +139,7 @@
         <div class="member-profile-row"><span>Số điện thoại</span><strong id="member-profile-phone">Chưa cập nhật</strong></div>
         <div class="member-profile-row"><span>Chức vụ</span><strong id="member-profile-role">—</strong></div>
         <p class="birthday-greeting" id="birthday-greeting" hidden></p>
-        <button class="secondary-action member-profile-edit" id="member-profile-edit" type="button" hidden>✎ Chỉnh sửa thông tin</button>
+        <button class="primary-action member-profile-edit" id="member-profile-edit" type="button" hidden>✎ Chỉnh sửa hồ sơ cá nhân</button>
         <p class="member-profile-hint" id="member-profile-hint">Đăng nhập để xem và cập nhật hồ sơ cá nhân.</p>
       </div>
       <form class="member-profile-form" id="member-profile-form" hidden>
