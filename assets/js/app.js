@@ -18,7 +18,7 @@ import { initializeAuth, signOut } from "./modules/auth.js";
     if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
     let url;
     try { url = new URL(link.href, window.location.href); } catch { return; }
-    if (url.origin !== window.location.origin || !/\\.html?$/i.test(url.pathname)) return;
+    if (url.origin !== window.location.origin || !/\.html?$/i.test(url.pathname)) return;
     if (url.pathname === window.location.pathname || prefetchedPages.has(url.href)) return;
     prefetchedPages.add(url.href);
     const hint = document.createElement("link");
