@@ -191,3 +191,7 @@ body {
     radial-gradient(ellipse at 80% 92%, rgba(242, 107, 181, .12), transparent 28%),
     linear-gradient(135deg, #fbfaff 0%, #f5f8ff 48%, #fff7fb 100%);
 }
+
+
+/* Tài khoản trên thanh điều hướng dùng chung cho mọi phân hệ. */
+.account-button{display:inline-flex;align-items:center;gap:0;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink-800);cursor:pointer;font-weight:800}
