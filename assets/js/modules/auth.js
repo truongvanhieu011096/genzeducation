@@ -17,7 +17,9 @@ export async function signInWithIdentifier(identifier, password) {
   const value = String(identifier || "").trim();
   const email = value.includes("@")
     ? value
-    : FOUNDER_LOGIN[value.toLowerCase()];
+    : (FOUNDER_LOGIN[value.toLowerCase()] || ( /^[a-z0-9]+$/.test(value.toLowerCase())
+        ? value.toLowerCase() + "@accounts.genzeducation.com"
+        : null));
 
   if (!email) {
     throw new Error("Tên đăng nhập chưa được hỗ trợ. Bạn hãy dùng email đã đăng ký.");
