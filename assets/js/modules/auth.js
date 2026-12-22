@@ -34,8 +34,14 @@ export async function signInWithIdentifier(identifier, password) {
 
   const value = String(identifier || "").trim();
   let data;
-  if (value.includes("@")) {
-    const result = await supabase.auth.signInWithPassword({ email: value, password });
+  const founderEmail = FOUNDER_LOGIN[value.toLowerCase()];
+  if (value.includes("@") || founderEmail) {
+    // Founder ID is a simple alias for the existing email login.
+    // Supabase Auth still verifies the password; no extra server lookup is needed.
+    const result = await supabase.auth.signInWithPassword({
+      email: founderEmail || value,
+      password
+    });
     if (result.error) throw result.error;
     data = result.data;
   } else {
