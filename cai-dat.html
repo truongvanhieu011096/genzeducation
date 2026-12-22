@@ -14,16 +14,16 @@
 </nav><div class="header-account" id="header-account"><a class="login-link" href="dang-nhap.html">Đăng nhập</a><button class="account-button" id="account-button" type="button" hidden><span id="header-user-name">Tài khoản</span></button><button class="secondary-action" id="logout-button" type="button" hidden>Đăng xuất</button></div></div></header>
 <main id="main-content" class="section-main">
 <section class="section-hero"><div class="section-hero-copy"><p class="eyebrow">KHÔNG GIAN CÁ NHÂN</p><h1>Cài đặt tài khoản</h1>
-<p class="hero-description">Quản lý hồ sơ, bảo mật và các tùy chọn trải nghiệm GenZ Education.</p>
+<p class="hero-description">Một nơi tập trung để cập nhật thông tin cá nhân, bảo vệ tài khoản và quản lý những thiết lập được cấp quyền.</p>
 <a class="primary-action" href="ho-so.html">← Quay lại hồ sơ</a></div><div class="section-hero-art" aria-hidden="true"><span>⚙</span></div></section>
-<section class="page-section"><div class="page-section-heading"><div><p class="section-kicker">THIẾT LẬP CÁ NHÂN</p><h2>Tài khoản & bảo mật</h2><p>Các tùy chọn sẽ hoạt động khi hoàn tất kết nối xác thực.</p></div></div>
+<section class="page-section"><div class="page-section-heading"><div><p class="section-kicker">THIẾT LẬP CÁ NHÂN</p><h2>Tài khoản & bảo mật</h2><p>Các thiết lập được chia theo nhóm cá nhân và quản trị. Tùy chọn chỉ xuất hiện khi tài khoản đáp ứng điều kiện truy cập.</p></div></div>
 <div class="module-grid">
 <article class="module-card" data-admin-only hidden><span class="module-card-icon">♙</span><p class="section-kicker">THÀNH VIÊN</p><h2>Quản lý tài khoản</h2><p>Tạo tài khoản hàng loạt, quản lý nhóm Quản lý và danh sách học sinh theo lớp.</p><a class="text-link" href="quan-ly-tai-khoan.html">Mở quản lý tài khoản →</a></article>
 <article class="module-card" data-admin-only hidden><span class="module-card-icon">✦</span><p class="section-kicker">TRUNG TÂM ĐIỀU HÀNH</p><h2>Quản trị hệ thống</h2><p>Truy cập các công cụ điều hành, phân quyền, quản lý nội dung và cấu hình nền tảng.</p><a class="text-link" href="quan-tri.html">Mở trung tâm quản trị →</a></article>
-<article class="module-card"><span class="module-card-icon">◎</span><p class="section-kicker">HỒ SƠ</p><h2>Thông tin cá nhân</h2><p>Cập nhật tên hiển thị, ảnh đại diện và thông tin GenZ ID.</p><a class="text-link" href="ho-so.html">Mở hồ sơ →</a></article>
+<article class="module-card"><span class="module-card-icon">◎</span><p class="section-kicker">HỒ SƠ</p><h2>Thông tin cá nhân</h2><p>Kiểm tra họ tên, ngày sinh, số điện thoại và thông tin định danh. Vai trò được hệ thống quản lý riêng, không thể tự chỉnh sửa.</p><a class="text-link" href="ho-so.html">Mở hồ sơ →</a></article>
 <article class="module-card security-card">
 <span class="module-card-icon">⌑</span><p class="section-kicker">BẢO MẬT</p><h2>Đổi mật khẩu và GenZ ID</h2>
-<p>Thành viên có thể đổi mật khẩu. Founder có thêm quyền đổi GenZ ID đăng nhập.</p>
+<p>Xác minh bằng mật khẩu hiện tại trước khi lưu. Mật khẩu mới cần tối thiểu 8 ký tự; Founder có thể cập nhật GenZ ID theo quy tắc hiển thị trong biểu mẫu.</p>
 <form id="security-form" class="security-form" hidden>
 <label for="current-password">Mật khẩu hiện tại</label>
 <input class="form-control" id="current-password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu hiện tại">
@@ -43,7 +43,7 @@
 </article>
 <article class="module-card" data-admin-only hidden>
 <span class="module-card-icon">✦</span><p class="section-kicker">QUẢN TRỊ NỘI DUNG</p><h2>Pop-up chào mừng</h2>
-<p>Bật/tắt thông báo chào mừng toàn hệ thống, chỉnh nội dung và ảnh hiển thị.</p>
+<p>Soạn thông điệp xuất hiện khi thành viên truy cập hệ thống. Nên viết ngắn gọn, nêu rõ thông tin cần truyền đạt và chỉ dùng ảnh có quyền chia sẻ.</p>
 <form id="welcome-settings-form" class="welcome-settings-form">
 <label class="welcome-toggle"><input type="checkbox" id="welcome-enabled"><span>Bật pop-up chào mừng</span></label>
 <label for="welcome-title-input">Tiêu đề</label><input class="form-control" id="welcome-title-input" maxlength="120" placeholder="Chào mừng bạn đến với GenZ Education!">
@@ -53,7 +53,7 @@
 <div class="welcome-image-preview" id="welcome-image-preview" hidden><img id="welcome-image-preview-img" alt="Xem trước ảnh chào mừng"></div>
 <button class="primary-action" type="submit" id="welcome-save">Lưu cấu hình pop-up</button><p class="form-message" id="welcome-settings-status" role="status" aria-live="polite"></p>
 </form></article>
-<article class="module-card"><span class="module-card-icon">◉</span><p class="section-kicker">RIÊNG TƯ</p><h2>Quyền riêng tư</h2><p>Thiết lập thông tin hồ sơ được hiển thị với cộng đồng.</p><span class="module-status">ĐANG PHÁT TRIỂN</span></article>
-<article class="module-card"><span class="module-card-icon">♧</span><p class="section-kicker">THÔNG BÁO</p><h2>Tùy chọn thông báo</h2><p>Quản lý thông báo về bài viết, hoạt động và cập nhật hệ thống.</p><span class="module-status">ĐANG PHÁT TRIỂN</span></article>
+<article class="module-card"><span class="module-card-icon">◉</span><p class="section-kicker">RIÊNG TƯ</p><h2>Quyền riêng tư</h2><p>Định hướng kiểm soát trường thông tin công khai, giới hạn dữ liệu cá nhân và lựa chọn nội dung phù hợp trước khi chia sẻ.</p><span class="module-status">ĐANG PHÁT TRIỂN</span></article>
+<article class="module-card"><span class="module-card-icon">♧</span><p class="section-kicker">THÔNG BÁO</p><h2>Tùy chọn thông báo</h2><p>Định hướng gom thông báo theo nhóm: tin hệ thống, hoạt động học tập, bài viết và lời nhắc quan trọng.</p><span class="module-status">ĐANG PHÁT TRIỂN</span></article>
 </div></section><p class="notice"><strong>Lưu ý bảo mật:</strong> Cài đặt chỉ tác động đến tài khoản sau khi đăng nhập hợp lệ. Không lưu mật khẩu trong trình duyệt hoặc mã nguồn.</p>
 </main><footer class="site-footer"><p>© 2026 GenZ Education. Cùng học tập, sáng tạo và phát triển.</p></footer><script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/modules/account-security.js"></script><script type="module" src="assets/js/modules/welcome-settings.js"></script></body></html>
