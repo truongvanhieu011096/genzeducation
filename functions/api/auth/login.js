@@ -15,24 +15,24 @@ export async function onRequest({ request, env }) {
   if (genzId.length < 3 || genzId.length > 64 || !password) return json({ error: "ID hoặc mật khẩu không hợp lệ." }, 400);
 
   const adminKey = env.SUPABASE_SERVICE_ROLE_KEY;
-  const profileResponse = await fetch(env.SUPABASE_URL +
-    "/rest/v1/profiles?genz_id=eq." + encodeURIComponent(genzId) + "&select=id,role&limit=1", {
-      headers: { apikey: adminKey, authorization: "Bearer " + adminKey }
-    });
-  if (!profileResponse.ok) return json({ error: "Không thể xác minh thông tin đăng nhập." }, 502);
-  const profiles = await profileResponse.json();
-  if (!profiles.length) return json({ error: "Tên đăng nhập hoặc mật khẩu không chính xác." }, 401);
 
-  // Founder account has a stable, explicitly configured GenZ ID/email mapping.
-  // This avoids depending on the Auth Admin user-lookup endpoint for the founder
-  // while still validating the password through Supabase Auth itself.
+  // Resolve the Founder account directly. Do not require a profiles.gen z_id
+  // lookup for this fixed account; email/password are still verified by Supabase Auth.
   const founderEmails = Object.freeze({
     genzedu: "thayhieugenz@gmail.com"
   });
   let loginEmail = founderEmails[genzId] || "";
 
-  // All other accounts resolve their email from the matching Supabase Auth user.
+  // For regular members, resolve the Auth user through the profile row.
   if (!loginEmail) {
+    const profileResponse = await fetch(env.SUPABASE_URL +
+      "/rest/v1/profiles?genz_id=eq." + encodeURIComponent(genzId) + "&select=id,role&limit=1", {
+        headers: { apikey: adminKey, authorization: "Bearer " + adminKey }
+      });
+    if (!profileResponse.ok) return json({ error: "Không thể xác minh thông tin đăng nhập." }, 502);
+    const profiles = await profileResponse.json();
+    if (!profiles.length) return json({ error: "Tên đăng nhập hoặc mật khẩu không chính xác." }, 401);
+
     const userResponse = await fetch(env.SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(profiles[0].id), {
       headers: { apikey: adminKey, authorization: "Bearer " + adminKey }
     });
