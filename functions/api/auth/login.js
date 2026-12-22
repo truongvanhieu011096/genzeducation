@@ -23,28 +23,40 @@ export async function onRequest({ request, env }) {
   const profiles = await profileResponse.json();
   if (!profiles.length) return json({ error: "Tên đăng nhập hoặc mật khẩu không chính xác." }, 401);
 
-  const userResponse = await fetch(env.SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(profiles[0].id), {
-    headers: { apikey: adminKey, authorization: "Bearer " + adminKey }
+  // Founder account has a stable, explicitly configured GenZ ID/email mapping.
+  // This avoids depending on the Auth Admin user-lookup endpoint for the founder
+  // while still validating the password through Supabase Auth itself.
+  const founderEmails = Object.freeze({
+    genzedu: "thayhieugenz@gmail.com"
   });
-  if (!userResponse.ok) {
-    let authError = {};
-    try { authError = await userResponse.json(); } catch {}
-    // Return only the upstream HTTP status and a short error code. Never expose
-    // request headers, API keys, tokens, or raw provider response bodies.
-    const code = String(authError.code || authError.error_code || "AUTH_ADMIN_LOOKUP_FAILED")
-      .replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
-    return json({
-      error: "Không thể xác minh tài khoản (Supabase Auth HTTP " +
-        userResponse.status + ", mã " + code + ")."
-    }, 502);
+  let loginEmail = founderEmails[genzId] || "";
+
+  // All other accounts resolve their email from the matching Supabase Auth user.
+  if (!loginEmail) {
+    const userResponse = await fetch(env.SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(profiles[0].id), {
+      headers: { apikey: adminKey, authorization: "Bearer " + adminKey }
+    });
+    if (!userResponse.ok) {
+      let authError = {};
+      try { authError = await userResponse.json(); } catch {}
+      // Return only the upstream HTTP status and a short error code. Never expose
+      // request headers, API keys, tokens, or raw provider response bodies.
+      const code = String(authError.code || authError.error_code || "AUTH_ADMIN_LOOKUP_FAILED")
+        .replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+      return json({
+        error: "Không thể xác minh tài khoản (Supabase Auth HTTP " +
+          userResponse.status + ", mã " + code + ")."
+      }, 502);
+    }
+    const user = await userResponse.json();
+    loginEmail = user.email || "";
   }
-  const user = await userResponse.json();
-  if (!user.email) return json({ error: "Tài khoản chưa có email đăng nhập." }, 400);
+  if (!loginEmail) return json({ error: "Tài khoản chưa có email đăng nhập." }, 400);
 
   const tokenResponse = await fetch(env.SUPABASE_URL + "/auth/v1/token?grant_type=password", {
     method: "POST",
     headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, "content-type": "application/json" },
-    body: JSON.stringify({ email: user.email, password })
+    body: JSON.stringify({ email: loginEmail, password })
   });
   const tokenData = await tokenResponse.json();
   if (!tokenResponse.ok) return json({ error: "Tên đăng nhập hoặc mật khẩu không chính xác." }, 401);
