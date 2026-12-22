@@ -26,7 +26,18 @@ export async function onRequest({ request, env }) {
   const userResponse = await fetch(env.SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(profiles[0].id), {
     headers: { apikey: adminKey, authorization: "Bearer " + adminKey }
   });
-  if (!userResponse.ok) return json({ error: "Không thể xác minh tài khoản." }, 502);
+  if (!userResponse.ok) {
+    let authError = {};
+    try { authError = await userResponse.json(); } catch {}
+    // Return only the upstream HTTP status and a short error code. Never expose
+    // request headers, API keys, tokens, or raw provider response bodies.
+    const code = String(authError.code || authError.error_code || "AUTH_ADMIN_LOOKUP_FAILED")
+      .replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+    return json({
+      error: "Không thể xác minh tài khoản (Supabase Auth HTTP " +
+        userResponse.status + ", mã " + code + ")."
+    }, 502);
+  }
   const user = await userResponse.json();
   if (!user.email) return json({ error: "Tài khoản chưa có email đăng nhập." }, 400);
 
